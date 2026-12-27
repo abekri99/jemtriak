@@ -1,0 +1,74 @@
+:root{--ink:#132a35;--brand:#0b5d66;--line:#d5dee2;--bg:#eef3f4;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--brand);color:#fff}
+h1{margin:0;font-size:22px;letter-spacing:.01em}
+header button,header .btn{background:#ffffff22;color:#fff;border:1px solid #ffffff55}
+nav{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;color:#566b75;border-radius:0;border-bottom:3px solid transparent}
+nav button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:700}
+main{max-width:1200px;margin:auto;padding:16px}
+#tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+button,.btn{min-height:40px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+header label{display:inline-flex;align-items:center;margin:0}
+button.plain{background:#e3eaed;color:var(--ink)}
+header button.plain,header .btn.plain{background:#ffffff22;color:#fff}
+button.buy{background:#18753a}button.sell{background:#b3261e}
+.plus{color:#18753a;font-weight:700}.minus{color:#b3261e;font-weight:700}
+:focus-visible{outline:3px solid #e8a317;outline-offset:2px}
+input,select{font:inherit;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+#tools input,#tools select{width:auto}
+#tools input[type=search]{flex:1;min-width:180px}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f6f9f9;font-size:14px;color:#566b75;white-space:nowrap}
+tr.expired td{background:#ffe3e1}tr.soon td{background:#fff1cf}
+td.low{color:#a3195b;font-weight:700}
+small{display:block;color:#8a4b00}
+.stat{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.stat b{display:block;font-size:24px}
+.menu summary{list-style:none;cursor:pointer;width:40px;height:40px;line-height:40px;text-align:center;font-size:22px;border-radius:8px;background:#e3eaed}
+.menu summary::-webkit-details-marker{display:none}
+.drop{position:fixed;z-index:10;display:flex;flex-direction:column;gap:4px;width:180px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003}
+dialog{border:0;border-radius:12px;padding:20px;width:min(420px,94vw);box-shadow:0 12px 40px #0005}
+dialog::backdrop{background:#0007}
+dialog h2{margin-top:0;font-size:19px}
+label{display:block;margin-bottom:10px}
+#error{color:#b3261e}
+@media (max-width:700px){
+  main{padding:12px}
+  .scroll{background:none;border:0;overflow:visible}
+  table,tbody,tr,td{display:block}
+  tr:has(th){display:none}
+  tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:relative;margin-bottom:10px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+  tr.expired{background:#ffe3e1}tr.soon{background:#fff1cf}
+  td,tr.expired td,tr.soon td{border:0;padding:0;background:none;overflow-wrap:anywhere}
+  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:400;color:#566b75}
+  td[data-label=No]{display:none}
+  td[data-label=Medicine],td[data-label=Change]{grid-column:1/-1;font-weight:700}
+  td[data-label=Medicine]{padding-right:48px}
+  td[data-label=Actions]{position:absolute;top:8px;right:8px}
+  td[data-label=Actions]::before,td[data-label=Medicine]::before{display:none}
+}
+th,td{border:1px solid #b4c3c9}
+.drop{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:240px;padding:10px}
+.menu:not([open]) .drop{display:none}
+.drop button{padding:8px 4px;font-weight:600}
+.drop .wide{grid-column:1/-1}
+@media (max-width:700px){
+  th,td{border:0}
+  tr{gap:0;padding:0;border-color:#b4c3c9}
+  td,tr.expired td,tr.soon td{padding:8px 10px;border-top:1px solid #b4c3c9;border-left:1px solid #b4c3c9}
+  td[data-label=Medicine],td[data-label=Change]{border-top:0;border-left:0}
+  td[data-label=Medicine]{padding:12px 56px 12px 10px;min-height:56px}
+  td[data-label=Actions]{border:0;padding:0}
+}
+button.plus{color:#18753a}button.minus{color:#b3261e}
+@media (max-width:700px){td[data-label=Unit],tr td[data-label="Exp Date"]{border-left:0}}
+@media (max-width:700px){
+  tr td[data-label=No]{display:block;position:absolute;top:12px;left:10px;border:0;padding:0;font-weight:700}
+  td[data-label=No]::before{content:none}
+  td[data-label=No]::after{content:"."}
+  tr td[data-label=Medicine]{padding-left:42px}
+}
